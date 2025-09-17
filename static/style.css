@@ -1,0 +1,59 @@
+/* Basic styling for demo prototype */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f8f9fb;
+    color: #222;
+}
+
+header {
+    background: #0d6efd;
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 { margin: 0; font-size: 18px; }
+.topnav { display:flex; gap:12px; align-items:center; }
+.topnav a { color: white; text-decoration:none; background:rgba(255,255,255,0.08); padding:6px 8px; border-radius:6px; }
+
+main { padding: 18px; }
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    max-width: 980px;
+    margin: 12px auto;
+}
+
+.controls { margin-top: 8px; display:flex; align-items:center; gap:12px; }
+.legend { margin-left: auto; }
+
+button, .btn {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn.alt { background:#6c757d; display:inline-block; margin-left:8px; }
+
+.muted { color: #666; font-size: 13px; }
+.flashlist { list-style:none; padding:0; margin:0 0 12px 0; }
+.flash { padding:8px; border-radius:6px; margin-bottom:8px; }
+.flash.error { background:#f8d7da; color:#842029; }
+.flash.message { background:#d1e7dd; color:#0f5132; }
+
+.dot { width:12px; height:12px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align:middle; }
+.dot.green { background:#2ecc71; }
+.dot.red { background:#e74c3c; }
+.dot.blue { background:#3498db; }
+
+footer { text-align:center; padding:12px; color:#666; font-size:13px; }

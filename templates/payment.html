@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Payment</h2>
+    <p><b>Slot:</b> {{ slot.slot_number }}</p>
+    <p><b>Amount:</b> ₹{{ booking.amount }}</p>
+
+    <form method="post">
+        <label><input type="radio" name="method" value="upi" required> UPI</label><br>
+        <label><input type="radio" name="method" value="card"> Card</label><br>
+        <label><input type="radio" name="method" value="wallet"> Wallet</label><br><br>
+        <button type="submit">Pay Now (Mock)</button>
+    </form>
+
+    <p class="muted">This is a prototype — payment is simulated for demo.</p>
+</section>
+{% endblock %}

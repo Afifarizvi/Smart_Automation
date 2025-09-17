@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Book Slot {{ slot.slot_number }}</h2>
+    <p><b>Status:</b> {{ 'Occupied' if slot.is_occupied else 'Available' }}</p>
+    <p><b>EV Charging:</b> {{ 'Yes' if slot.ev_available else 'No' }}</p>
+    <p><b>Base Price:</b> ₹{{ slot.price }}</p>
+    <p><b>Estimated Time:</b> 2 hours</p>
+
+    {% if slot.is_occupied %}
+        <p class="muted">This slot is already occupied. Choose another slot from the map.</p>
+        <a href="{{ url_for('map_view') }}" class="btn">Back to Map</a>
+    {% else %}
+        <form method="post">
+            {% if slot.ev_available %}
+                <label><input type="checkbox" name="ev_option"> Add EV Charging (+₹50)</label><br><br>
+            {% endif %}
+            <button type="submit">Confirm Booking</button>
+            <a class="btn" href="{{ url_for('map_view') }}">Cancel</a>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}
+

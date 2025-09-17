@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Green Rewards & Carpool</h2>
+    <p>🎉 You earned <b>{{ points }}</b> Green Points.</p>
+    {% if reasons %}
+        <p>Reasons:</p>
+        <ul>
+            {% for r in reasons %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <p>Use points for discounts or free charging (mock).</p>
+    <a class="btn" href="{{ url_for('map_view') }}">Back to Map</a>
+</section>
+{% endblock %}
+

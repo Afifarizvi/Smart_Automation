@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Navigation to {{ slot.slot_number }}</h2>
+    <p>Routing from your current location to the booked slot (mock demo).</p>
+    <div id="navmap" style="height:420px;"></div>
+    <div class="actions">
+        <a href="{{ url_for('payment', slot_id=slot.id) }}" class="btn">Proceed to Payment</a>
+        <a href="{{ url_for('map_view') }}" class="btn alt">Back to Map</a>
+    </div>
+</section>
+
+<script>
+    // Pass navigation target to map.js via globals
+    window.NAV_TARGET = {lat: {{ slot.latitude }}, lng: {{ slot.longitude }}, slot_id: {{ slot.id }}, slot_number: "{{ slot.slot_number }}"};
+    // map.js will detect NAV_TARGET and render nav map
+</script>
+{% endblock %}

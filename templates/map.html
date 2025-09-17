@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h2>Map View</h2>
+    <div id="map" style="height:480px;"></div>
+    <div class="controls">
+        <button id="nearestBtn">Nearest Slot Suggestion</button>
+        <span class="legend"><span class="dot green"></span> Free &nbsp; <span class="dot red"></span> Occupied &nbsp; <span class="dot blue"></span> EV Slot</span>
+    </div>
+</section>
+
+<script>
+// slots data passed from Flask
+var slots = {{ slots|tojson }};
+
+const userName = "{{ user }}";  // may be empty
+// Client map init is in static/map.js but we need slots and behaviors:
+// map.js expects a global "SLOTS_DATA" variable
+window.SLOTS_DATA = slots;
+window.SLOTS_USER = userName;
+</script>
+{% endblock %}
